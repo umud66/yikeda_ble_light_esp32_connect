@@ -1,0 +1,18 @@
+# Bluetooth Low Energy via Bluedroid GATT client
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=y
+CONFIG_BT_BLE_42_FEATURES_SUPPORTED=y
+
+# 调试阶段发生 Panic 时保留串口现场，不自动重启，便于捕获完整回溯。
+CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT=y
+# CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT is not set
+
+# 2 MB Flash：为当前固件预留约 1.94 MiB 的单应用分区。
+# 默认单应用分区仅有 1 MiB，无法容纳启用 BLE 和 Web 服务后的固件。
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# CONFIG_PARTITION_TABLE_SINGLE_APP is not set
+
+# Keep logs useful during initial protocol verification
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# HTTP server / Wi-Fi use standard ESP-IDF defaults.
